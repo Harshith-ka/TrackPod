@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "TrackPod",
+    "slug": "trackpod",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.trackpod.app",
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "Allow TrackPod to connect to your earbud pouch.",
+        "NSLocationWhenInUseUsageDescription": "Allow TrackPod to save the last seen location of your earbuds.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow TrackPod to track your earbuds in the background."
+      }
+    },
+    "android": {
+      "package": "com.trackpod.app",
+      "permissions": [
+        "BLUETOOTH",
+        "BLUETOOTH_ADMIN",
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": ["central"],
+          "bluetoothAlwaysPermission": "Allow TrackPod to connect to your earbud pouch."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysPermission": "Allow TrackPod to track your earbuds in the background."
+        }
+      ]
+    ]
+  }
+}
+
